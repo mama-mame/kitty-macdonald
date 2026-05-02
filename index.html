@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catherine "Kitty" Jane MacDonald — A Family History</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #2a1f14;
@@ -15,481 +15,129 @@
     --paper-darker: #dfd4c0;
     --accent: #7a3b1e;
     --accent-light: #c4733a;
-    --gold: #b8860b;
     --rule: #c9b89a;
     --sidebar-bg: #f0e8d8;
+    --green-bg: #eaf0e2;
+    --green-border: #7a9a5a;
+    --amber-bg: #fdf3e7;
+    --amber-border: #c4873a;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.8; }
 
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.8;
-  }
+  /* MASTHEAD */
+  .masthead { background: var(--ink); color: var(--paper); text-align: center; padding: 4rem 2rem 3rem; position: relative; overflow: hidden; }
+  .masthead::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.015) 3px, rgba(255,255,255,0.015) 4px); }
+  .masthead-ornament { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; color: var(--accent-light); text-transform: uppercase; margin-bottom: 1.5rem; }
+  .masthead h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 300; line-height: 1.15; color: var(--paper); margin-bottom: 0.5rem; }
+  .masthead h1 em { font-style: italic; color: #d4b896; }
+  .masthead-sub { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.15rem; color: #a09080; margin-top: 1rem; }
+  .masthead-dates { display: inline-block; margin-top: 1.5rem; padding: 0.4rem 2rem; border-top: 1px solid rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15); font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em; color: #a09080; }
+  .masthead-rule { width: 80px; height: 1px; background: var(--accent-light); margin: 1.5rem auto 0; }
 
-  /* Page texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* ── HEADER ── */
-  .masthead {
-    background: var(--ink);
-    color: var(--paper);
-    text-align: center;
-    padding: 4rem 2rem 3rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .masthead::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 3px,
-      rgba(255,255,255,0.015) 3px,
-      rgba(255,255,255,0.015) 4px
-    );
-  }
-
-  .masthead-ornament {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    color: var(--accent-light);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-
-  .masthead h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.8rem, 6vw, 4.5rem);
-    font-weight: 300;
-    line-height: 1.15;
-    letter-spacing: 0.02em;
-    color: var(--paper);
-    margin-bottom: 0.5rem;
-  }
-
-  .masthead h1 em {
-    font-style: italic;
-    color: #d4b896;
-  }
-
-  .masthead-sub {
-    font-family: 'EB Garamond', serif;
-    font-style: italic;
-    font-size: 1.15rem;
-    color: #a09080;
-    margin-top: 1rem;
-  }
-
-  .masthead-dates {
-    display: inline-block;
-    margin-top: 1.5rem;
-    padding: 0.4rem 2rem;
-    border-top: 1px solid rgba(255,255,255,0.15);
-    border-bottom: 1px solid rgba(255,255,255,0.15);
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 0.2em;
-    color: #a09080;
-  }
-
-  .masthead-rule {
-    width: 80px;
-    height: 1px;
-    background: var(--accent-light);
-    margin: 1.5rem auto 0;
-  }
-
-  /* ── LAYOUT ── */
-  .page-wrap {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 3rem;
-    align-items: start;
-    position: relative;
-    z-index: 1;
-  }
-
+  /* LAYOUT */
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 1fr 300px; gap: 3rem; align-items: start; }
   .main-col { min-width: 0; }
+  .sidebar { position: sticky; top: 2rem; }
 
-  /* ── SIDEBAR ── */
-  .sidebar {
-    position: sticky;
-    top: 2rem;
-  }
-
-  .sidebar-card {
-    background: var(--sidebar-bg);
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .sidebar-card h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .sidebar-card p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--ink-light);
-    margin-bottom: 0.6rem;
-  }
-
+  /* SIDEBAR */
+  .sidebar-card { background: var(--sidebar-bg); border: 1px solid var(--rule); border-radius: 2px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .sidebar-card h3 { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
+  .sidebar-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 0.15rem; }
+  .sidebar-value { font-size: 14px; color: var(--ink); font-style: italic; }
+  .sidebar-card p { font-size: 14px; line-height: 1.7; color: var(--ink-light); margin-bottom: 0.6rem; }
   .sidebar-card p:last-child { margin-bottom: 0; }
-
-  .sidebar-label {
-    font-family: 'Cinzel', serif;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    display: block;
-    margin-bottom: 0.15rem;
-  }
-
-  .sidebar-value {
-    font-size: 14px;
-    color: var(--ink);
-    font-style: italic;
-  }
-
-  .nav-tree {
-    list-style: none;
-  }
-
-  .nav-tree li {
-    padding: 0.3rem 0;
-    border-bottom: 1px solid var(--paper-darker);
-  }
-
+  .nav-tree { list-style: none; }
+  .nav-tree li { padding: 0.3rem 0; border-bottom: 1px solid var(--paper-darker); }
   .nav-tree li:last-child { border-bottom: none; }
-
-  .nav-tree a {
-    font-size: 13px;
-    color: var(--accent);
-    text-decoration: none;
-    font-family: 'EB Garamond', serif;
-    font-style: italic;
-  }
-
+  .nav-tree a { font-size: 13px; color: var(--accent); text-decoration: none; font-family: 'EB Garamond', serif; font-style: italic; }
   .nav-tree a:hover { color: var(--ink); }
+  .nav-tree .gen-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.15em; color: var(--ink-faint); margin-right: 0.4rem; font-style: normal; }
 
-  .nav-tree .gen-label {
-    font-family: 'Cinzel', serif;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    color: var(--ink-faint);
-    margin-right: 0.4rem;
-    font-style: normal;
-  }
-
-  /* ── SECTIONS ── */
-  .section {
-    margin-bottom: 3.5rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .section:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-  }
-
-  .section-eyebrow {
-    font-family: 'Cinzel', serif;
-    font-size: 10px;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.6rem;
-  }
-
-  .section h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
-    font-weight: 300;
-    color: var(--ink);
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-  }
-
+  /* SECTIONS */
+  .section { margin-bottom: 3.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--rule); }
+  .section:last-child { border-bottom: none; margin-bottom: 0; }
+  .section-eyebrow { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .section h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--ink); line-height: 1.2; margin-bottom: 1.5rem; }
   .section h2 em { color: var(--ink-light); }
-
-  .dropcap::first-letter {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 4.5rem;
-    font-weight: 300;
-    float: left;
-    line-height: 0.75;
-    margin: 0.1em 0.1em 0 0;
-    color: var(--accent);
-  }
-
-  .section p {
-    margin-bottom: 1.2rem;
-    color: var(--ink-light);
-  }
-
+  .dropcap::first-letter { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 300; float: left; line-height: 0.75; margin: 0.1em 0.1em 0 0; color: var(--accent); }
+  .section p { margin-bottom: 1.2rem; color: var(--ink-light); }
   .section p:last-child { margin-bottom: 0; }
 
-  /* ── GENERATION BLOCKS ── */
-  .generation {
-    margin-bottom: 2.5rem;
-  }
+  /* PHOTO PLACEHOLDERS */
+  .photo-block { margin: 2rem 0; }
+  .photo-placeholder { background: var(--paper-dark); border: 1px dashed var(--rule); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; min-height: 220px; }
+  .photo-placeholder .ph-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.5rem; }
+  .photo-placeholder .ph-caption { font-style: italic; font-size: 14px; color: var(--ink-faint); }
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+  .photo-grid .photo-placeholder { min-height: 180px; }
+  .photo-caption { font-size: 13px; font-style: italic; color: var(--ink-faint); text-align: center; margin-top: 0.5rem; }
 
-  .gen-header {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--paper-darker);
-  }
+  /* PERSON CARDS */
+  .person-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .person-card { background: var(--paper-dark); border: 1px solid var(--rule); border-left: 3px solid var(--accent-light); padding: 1rem 1.1rem; border-radius: 1px; }
+  .person-card.full-width { grid-column: 1 / -1; }
+  .person-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--ink); margin-bottom: 0.3rem; line-height: 1.3; }
+  .person-card .dates { font-size: 12px; color: var(--ink-faint); font-family: 'Cinzel', serif; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .person-card .place { font-size: 13px; color: var(--ink-light); font-style: italic; margin-bottom: 0.4rem; }
+  .person-card .note { font-size: 13px; color: var(--ink-faint); line-height: 1.5; margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--paper-darker); }
+  .ahnentafel-num { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.1em; color: var(--accent-light); margin-bottom: 0.3rem; }
 
-  .gen-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 3.5rem;
-    font-weight: 300;
-    color: var(--paper-darker);
-    line-height: 1;
-    flex-shrink: 0;
-  }
+  /* SPECIAL BLOCKS */
+  .missing-notice { background: var(--ink); color: var(--paper); padding: 2rem 2.5rem; margin: 2rem 0; border-left: 4px solid var(--accent-light); }
+  .missing-notice h3 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 1rem; }
+  .missing-notice p { font-size: 15px; line-height: 1.8; color: #c8bfb2; margin-bottom: 0.8rem; }
+  .missing-notice p:last-child { margin-bottom: 0; }
+  .missing-notice .ref { font-size: 12px; font-family: 'Cinzel', serif; letter-spacing: 0.1em; color: #7a6f65; margin-top: 1rem; }
+  .missing-notice a { color: var(--accent-light); }
 
-  .gen-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 400;
-    font-style: italic;
-    color: var(--ink);
-  }
+  .voice-block { background: var(--paper-dark); border-left: 4px solid var(--accent); padding: 1.5rem 2rem; margin: 2rem 0; font-style: italic; font-size: 1.05rem; color: var(--ink-light); line-height: 1.9; }
+  .voice-block cite { display: block; margin-top: 1rem; font-style: normal; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; color: var(--ink-faint); }
 
-  .gen-place {
-    font-size: 13px;
-    color: var(--ink-faint);
-    font-family: 'Cinzel', serif;
-    letter-spacing: 0.1em;
-    font-style: normal;
-  }
+  .conflict-note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 3px solid var(--amber-border); padding: 1rem 1.2rem; margin: 1rem 0; font-size: 14px; color: var(--ink-light); }
+  .conflict-note strong { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.3rem; }
 
-  /* ── PERSON CARDS ── */
-  .person-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
+  .dna-note { background: var(--sidebar-bg); border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1.5rem 0; font-size: 14px; color: var(--ink-light); }
+  .dna-note strong { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.3rem; }
 
-  .person-card {
-    background: var(--paper-dark);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--accent-light);
-    padding: 1rem 1.1rem;
-    border-radius: 1px;
-  }
+  .green-note { background: var(--green-bg); border: 1px solid var(--green-border); border-left: 3px solid var(--green-border); padding: 1rem 1.2rem; margin: 1rem 0; font-size: 14px; color: var(--ink-light); }
+  .green-note strong { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #4a6a2a; display: block; margin-bottom: 0.3rem; }
 
-  .person-card.full-width {
-    grid-column: 1 / -1;
-  }
+  .scotland-banner { background: var(--paper-darker); border: 1px solid var(--rule); padding: 1.5rem 2rem; margin: 2rem 0; text-align: center; }
+  .scotland-banner p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--ink-light); margin: 0; }
 
-  .person-card h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-weight: 400;
-    color: var(--ink);
-    margin-bottom: 0.3rem;
-    line-height: 1.3;
-  }
+  /* STONE HOUSE FEATURE */
+  .stone-house-block { margin: 2rem 0; border: 1px solid var(--rule); background: var(--paper-dark); }
+  .stone-house-photos { display: grid; grid-template-columns: 1fr 1fr; }
+  .stone-house-photos .photo-placeholder { border: none; border-right: 1px solid var(--rule); min-height: 200px; }
+  .stone-house-photos .photo-placeholder:last-child { border-right: none; }
+  .stone-house-text { padding: 1.5rem; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-light); line-height: 1.7; }
 
-  .person-card .dates {
-    font-size: 12px;
-    color: var(--ink-faint);
-    font-family: 'Cinzel', serif;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.5rem;
-  }
+  /* GENERATION BLOCKS */
+  .generation { margin-bottom: 2.5rem; }
+  .gen-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--paper-darker); }
+  .gen-number { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--paper-darker); line-height: 1; flex-shrink: 0; }
+  .gen-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; font-style: italic; color: var(--ink); }
+  .gen-place { font-size: 13px; color: var(--ink-faint); font-family: 'Cinzel', serif; letter-spacing: 0.1em; font-style: normal; }
 
-  .person-card .place {
-    font-size: 13px;
-    color: var(--ink-light);
-    font-style: italic;
-    margin-bottom: 0.4rem;
-  }
-
-  .person-card .note {
-    font-size: 13px;
-    color: var(--ink-faint);
-    line-height: 1.5;
-    margin-top: 0.4rem;
-    padding-top: 0.4rem;
-    border-top: 1px solid var(--paper-darker);
-  }
-
-  .ahnentafel-num {
-    font-family: 'Cinzel', serif;
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    color: var(--accent-light);
-    margin-bottom: 0.3rem;
-  }
-
-  /* ── MISSING PERSON NOTICE ── */
-  .missing-notice {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 2rem 2.5rem;
-    margin: 2rem 0;
-    border-left: 4px solid var(--accent-light);
-    position: relative;
-  }
-
-  .missing-notice h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--accent-light);
-    margin-bottom: 1rem;
-  }
-
-  .missing-notice p {
-    font-size: 15px;
-    line-height: 1.8;
-    color: #c8bfb2;
-    margin-bottom: 0.8rem;
-  }
-
-  .missing-notice .ref {
-    font-size: 12px;
-    font-family: 'Cinzel', serif;
-    letter-spacing: 0.1em;
-    color: #7a6f65;
-    margin-top: 1rem;
-  }
-
-  /* ── SCOTLAND BANNER ── */
-  .scotland-banner {
-    background: var(--paper-darker);
-    border: 1px solid var(--rule);
-    padding: 1.5rem 2rem;
-    margin: 2rem 0;
-    text-align: center;
-    position: relative;
-  }
-
-  .scotland-banner::before,
-  .scotland-banner::after {
-    content: '✦';
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--rule);
-    font-size: 12px;
-  }
-
-  .scotland-banner::before { left: 1rem; }
-  .scotland-banner::after { right: 1rem; }
-
-  .scotland-banner p {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--ink-light);
-    margin: 0;
-  }
-
-  /* ── SOURCE NOTES ── */
-  .source-item {
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--paper-darker);
-    font-size: 14px;
-    color: var(--ink-light);
-  }
-
+  /* SOURCE */
+  .source-item { padding: 0.6rem 0; border-bottom: 1px solid var(--paper-darker); font-size: 14px; color: var(--ink-light); }
   .source-item:last-child { border-bottom: none; }
-
-  .source-item a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
+  .source-item a { color: var(--accent); text-decoration: none; }
   .source-item a:hover { text-decoration: underline; }
 
-  /* ── DNA NOTE ── */
-  .dna-note {
-    background: var(--sidebar-bg);
-    border: 1px solid var(--rule);
-    padding: 1rem 1.2rem;
-    margin: 1.5rem 0;
-    font-size: 14px;
-    color: var(--ink-light);
-  }
+  .ornament { text-align: center; color: var(--rule); font-size: 14px; letter-spacing: 0.5em; margin: 1.5rem 0; }
 
-  .dna-note strong {
-    font-family: 'Cinzel', serif;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 0.3rem;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--ink);
-    color: #7a6f65;
-    text-align: center;
-    padding: 2rem;
-    font-size: 13px;
-    font-family: 'Cinzel', serif;
-    letter-spacing: 0.15em;
-  }
-
+  footer { background: var(--ink); color: #7a6f65; text-align: center; padding: 2rem; font-size: 13px; font-family: 'Cinzel', serif; letter-spacing: 0.15em; }
   footer a { color: var(--accent-light); text-decoration: none; }
 
-  /* ── ORNAMENTAL DIVIDER ── */
-  .ornament {
-    text-align: center;
-    color: var(--rule);
-    font-size: 14px;
-    letter-spacing: 0.5em;
-    margin: 1.5rem 0;
-  }
-
-  /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
-    .page-wrap {
-      grid-template-columns: 1fr;
-    }
+    .page-wrap { grid-template-columns: 1fr; }
     .sidebar { position: static; }
     .person-pair { grid-template-columns: 1fr; }
     .person-card.full-width { grid-column: 1; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .stone-house-photos { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -504,415 +152,553 @@
 </header>
 
 <div class="page-wrap">
+<main class="main-col">
 
-  <!-- MAIN CONTENT -->
-  <main class="main-col">
+  <!-- OPENING VOICE -->
+  <section class="section" id="about">
+    <div class="section-eyebrow">About This Project</div>
+    <h2>Her granddaughters <em>are looking</em></h2>
 
-    <!-- WHO WAS KITTY -->
-    <section class="section" id="kitty">
-      <div class="section-eyebrow">Generation 1</div>
-      <h2>Who was <em>Kitty</em>?</h2>
-      <p class="dropcap">Catherine Jane MacDonald — known to everyone as Kitty — was born around 1932 in Creignish, Inverness County, on the western shore of Cape Breton Island. She was the daughter of John Alex MacDonald and Mary Jessie MacMaster, both rooted in the Creignish Rear community, a tight-knit enclave of Highland Scots whose families had been in Inverness County for well over a century.</p>
-      <p>Kitty grew up in a landscape shaped by Gaelic tradition, the Catholic faith, and the rhythms of rural Cape Breton life. By 1949 she was living in Halifax, Nova Scotia. She married Arthur Francis "Frank" Smith, born January 15, 1928 in Sambro, Halifax County, and together they had five children.</p>
-
-      <div class="missing-notice">
-        <h3>Missing Person</h3>
-        <p>Kitty was last seen on April 21, 1964, in Spryfield, Halifax, Nova Scotia. She was reported missing and has never been found. Her case remains open.</p>
-        <p>She is listed with the Halifax Regional Police and the National Centre for Missing Persons and Unidentified Remains (NCMPUR).</p>
-        <div class="ref">Halifax Police File: 1990-202078 &nbsp;·&nbsp; Federal Reference: 2014004438</div>
-      </div>
-
-      <p>Kitty's children were Michael Francis Smith (born March 17, 1951; died January 26, 1952, in Cole Harbour — an infant loss), Ronald A. Smith, Douglas Smith, Kevin Smith, and Francis "Frank" Smith. Arthur Francis Smith died November 25, 2001, and is buried in Sambro.</p>
-    </section>
-
-    <!-- PARENTS -->
-    <section class="section" id="generation-2">
-      <div class="section-eyebrow">Generation 2 — Parents</div>
-      <h2>John Alex MacDonald <em>&</em> Mary Jessie MacMaster</h2>
-
-      <p>Kitty's parents were both from the same small community — Creignish Rear, Inverness County — and represent two of the oldest Highland settler families in that corner of Cape Breton.</p>
-
-      <div class="person-pair">
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 2 — Father</div>
-          <h4>John Alex MacDonald</h4>
-          <div class="dates">4 Nov 1899 — 1983</div>
-          <div class="place">Creignish Rear, Inverness, Nova Scotia</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 3 — Mother</div>
-          <h4>Mary Jessie MacMaster</h4>
-          <div class="dates">6 Aug 1907 — 16 Mar 2001</div>
-          <div class="place">Creignish, Inverness, Nova Scotia</div>
-        </div>
-      </div>
-
-      <p>John Alex MacDonald lived his entire life in Creignish Rear, where he was born and died. Mary Jessie MacMaster, born in 1907, survived to the age of 93, passing in 2001. Their union brought together two deep Cape Breton Highland lines — the MacDonalds of Creignish and the MacMasters of Long Point.</p>
-    </section>
-
-    <!-- GRANDPARENTS -->
-    <section class="section" id="generation-3">
-      <div class="section-eyebrow">Generation 3 — Grandparents</div>
-      <h2>The MacDonald <em>&</em> MacMaster Lines</h2>
-
-      <p>Kitty's four grandparents were all born in the Creignish Rear and surrounding communities of Inverness County, Nova Scotia — a region settled predominantly by Highland Scots who arrived in the early nineteenth century.</p>
-
-      <div class="person-pair">
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 4 — Paternal Grandfather</div>
-          <h4>James P. MacDonald</h4>
-          <div class="dates">5 Oct 1870 — 26 Dec 1936</div>
-          <div class="place">Inverness, Nova Scotia → Creignish Rear</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 5 — Paternal Grandmother</div>
-          <h4>Cecilia McDonald</h4>
-          <div class="dates">27 Sep 1879 — 11 Dec 1945</div>
-          <div class="place">Creignish Rear, Inverness, Nova Scotia</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 6 — Maternal Grandfather</div>
-          <h4>Angus B. MacMaster</h4>
-          <div class="dates">15 Nov 1870 — 15 Jul 1953</div>
-          <div class="place">Creignish Rear → Creignish, Inverness</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 7 — Maternal Grandmother</div>
-          <h4>Catherine Macdonald</h4>
-          <div class="dates">22 Mar 1867 — 30 Nov 1951</div>
-          <div class="place">Brook Village → Creignish, Inverness County</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GREAT-GRANDPARENTS -->
-    <section class="section" id="generation-4">
-      <div class="section-eyebrow">Generation 4 — Great-Grandparents</div>
-      <h2>Deep Roots in <em>Inverness County</em></h2>
-
-      <p>By this generation we begin to see the interweaving of MacDonald, McDougald, MacMaster, and Cameron families who formed the social fabric of the Strait of Canso and Creignish communities.</p>
-
-      <div class="person-pair">
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 8</div>
-          <h4>John Macdonald</h4>
-          <div class="dates">b. 1806</div>
-          <div class="place">Inverness, Nova Scotia</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 9</div>
-          <h4>Mary McDougald</h4>
-          <div class="dates">abt. 1834 — 1891</div>
-          <div class="place">Nova Scotia → Creignish Rear, Cape Breton</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 10</div>
-          <h4>Dougald McDonald</h4>
-          <div class="dates">abt. 1831 — 1872</div>
-          <div class="place">Inverness, Nova Scotia → Antigonish</div>
-          <div class="note">Died in Antigonish, possibly during a journey or relocation</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 11</div>
-          <h4>Margaret Cameron</h4>
-          <div class="dates">abt. 1844 — 8 May 1922</div>
-          <div class="place">North West Arm, Inverness → Creignish Rear</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 12</div>
-          <h4>John 'Big' MacMaster</h4>
-          <div class="dates">1827 — 19 Jan 1910</div>
-          <div class="place">Long Point, Inverness, Nova Scotia</div>
-          <div class="note">Born and died in Long Point — a man rooted in place</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 13</div>
-          <h4>Catherine MacDonald</h4>
-          <div class="dates">1833 — 19 Dec 1907</div>
-          <div class="place">The Ponds, Strait of Canso → Creignish</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 14</div>
-          <h4>Hugh MacDonald</h4>
-          <div class="dates">18 Nov 1832 — 1899</div>
-          <div class="place">Inverness, Cape Breton → East Lake Ainslie</div>
-        </div>
-        <div class="person-card">
-          <div class="ahnentafel-num">No. 15</div>
-          <h4>Annie MacDonald</h4>
-          <div class="dates">31 Jan 1844 — 23 Feb 1932</div>
-          <div class="place">Inverness, Nova Scotia → Brook Village</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCOTLAND CONNECTION -->
-    <section class="section" id="generation-5-7">
-      <div class="section-eyebrow">Generations 5–7 — The Scottish Origins</div>
-      <h2>From the Highlands <em>to Cape Breton</em></h2>
-
-      <div class="scotland-banner">
-        <p>The roots of Kitty's family lie in the Scottish Highlands — in Lochaber, Inverness-shire, the Isle of Skye, the Isle of Mull, and the Western Isles. They came to Cape Breton in the early nineteenth century.</p>
-      </div>
-
-      <p>By the fifth generation we cross the Atlantic. These are the emigrants — men and women who left Scotland during the era of the Highland Clearances and the great migration to Cape Breton Island, which became one of the most Gaelic-speaking regions outside Scotland itself.</p>
-
-      <div class="generation">
-        <div class="gen-header">
-          <div class="gen-number">5</div>
-          <div>
-            <div class="gen-title">The First Nova Scotia Generation</div>
-            <div class="gen-place">Scotland → Nova Scotia, early 1800s</div>
-          </div>
-        </div>
-
-        <div class="person-pair">
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 16</div>
-            <h4>John Gray MacDonald Sr.</h4>
-            <div class="dates">19 Mar 1791 — bet. 1829–1882</div>
-            <div class="place">Isle of Skye, Scotland → Pictou, Nova Scotia</div>
-            <div class="note">Note: Record lists "Inverness County, Isle of Skye" — these are two distinct places. His birthplace was Isle of Skye, Scotland; Inverness County is where his descendants settled in Nova Scotia.</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 17</div>
-            <h4>Catherine Morrison</h4>
-            <div class="dates">b. 1798, Scotland — bet. 1829–1892</div>
-            <div class="place">Scotland → Pictou, Nova Scotia</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 18</div>
-            <h4>Donald McDougalld</h4>
-            <div class="dates">abt. 1800</div>
-            <div class="place">Died in Inverness, Cape Breton, Nova Scotia</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 19</div>
-            <h4>Mary McLean</h4>
-            <div class="dates">b. 1785</div>
-            <div class="place">Isle of Mull, Scotland → East Lake Ainslie, Cape Breton</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 24</div>
-            <h4>Hugh 'Big' MacMaster</h4>
-            <div class="dates">1795 — abt. 1871</div>
-            <div class="place">Inverness, Scotland → Creignish, Nova Scotia</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 25</div>
-            <h4>Margaret Graham</h4>
-            <div class="dates">b. 1799</div>
-            <div class="place">Judique, Inverness, Nova Scotia</div>
-          </div>
-        </div>
-
-        <div class="dna-note">
-          <strong>DNA Note</strong>
-          No. 28, James MacDonald (b. 6 Nov 1798, Cape Breton; d. 2 Jul 1885, Long Point) — recorded in the research notes as a 7–17 cM DNA match. This centimorgan range suggests a relationship roughly equivalent to a 3rd cousin or half 2nd cousin once removed. This detail warrants further genealogical confirmation.
-        </div>
-      </div>
-
-      <div class="generation">
-        <div class="gen-header">
-          <div class="gen-number">6</div>
-          <div>
-            <div class="gen-title">Lochaber & Inverness-shire</div>
-            <div class="gen-place">Scotland, late 1700s — early Nova Scotia settlers</div>
-          </div>
-        </div>
-
-        <div class="person-pair">
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 60</div>
-            <h4>Angus "Aonghas Alasdair Ruadh" MacDonald</h4>
-            <div class="dates">abt. 1791 — 15 May 1866</div>
-            <div class="place">Bohuntin, Lochaber, Inverness-shire → Mabou Ridge, Nova Scotia</div>
-            <div class="note">His Gaelic patronymic — "Aonghas Alasdair Ruadh" — meaning Angus, son of red-haired Alexander, tells us his father was the red-haired Alexander (No. 120 below).</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 61</div>
-            <h4>Mary MacPherson</h4>
-            <div class="dates">1791 — 1873</div>
-            <div class="place">South West Ridge, Mabou, Nova Scotia</div>
-            <div class="note">Born in Nova Scotia — one of the early Cape Breton-born generation of this family.</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 62</div>
-            <h4>Angus (Aonghas Mac Dhughail) Campbell</h4>
-            <div class="dates">1788 — bef. 20 Feb 1865</div>
-            <div class="place">Lochaber, Inverness-shire, Scotland → SW Mabou Ridge, Nova Scotia</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 63</div>
-            <h4>Anne MacDonald</h4>
-            <div class="dates">abt. 1794 — bef. 1890</div>
-            <div class="place">Lochaber, Inverness-shire, Scotland → Mabou Ridge, Nova Scotia</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="generation">
-        <div class="gen-header">
-          <div class="gen-number">7</div>
-          <div>
-            <div class="gen-title">Bohuntin, Lochaber — The Furthest Known Generation</div>
-            <div class="gen-place">Inverness-shire, Scotland · late 1700s</div>
-          </div>
-        </div>
-
-        <div class="person-pair">
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 120</div>
-            <h4>Alexander "The Ridge" MacDonald</h4>
-            <div class="dates">1769 — 17 Jun 1831</div>
-            <div class="place">Bohuntin, Sliocdh An Taighe, Lochaber, Inverness-shire → Southwest Mabou, Nova Scotia</div>
-            <div class="note">Known as "The Ridge MacDonald" — an epithet that likely refers to the ridge above Bohuntin in Lochaber. His Gaelic byname "Alasdair Ruadh" (Red Alexander) lives on in his son Angus's patronymic. He emigrated and died in Cape Breton.</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 121</div>
-            <h4>Morag Sarah McDonald</h4>
-            <div class="dates">1765 — 1867</div>
-            <div class="place">North Uist, Western Isles, Scotland → Leitches Creek, Cape Breton</div>
-            <div class="note">Born in North Uist in the Outer Hebrides — a distinct origin from the Lochaber MacDonalds. If her death year of 1867 is correct, she lived to approximately 102 years of age. This warrants verification.</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 124</div>
-            <h4>Dougald "an Taillear" Campbell</h4>
-            <div class="dates">bet. 1744–1750 — abt. 1795</div>
-            <div class="place">Lochaber, Inverness-shire, Scotland</div>
-            <div class="note">"An Taillear" means the Tailor in Scottish Gaelic — a trade byname. Confirmed by DNA evidence as an ancestor of this line.</div>
-          </div>
-          <div class="person-card">
-            <div class="ahnentafel-num">No. 125</div>
-            <h4>Mary (John of Skye) Beaton</h4>
-            <div class="dates">1767 — aft. 1800</div>
-            <div class="place">Moridart, Lochaber, Inverness-shire, Scotland</div>
-            <div class="note">Her parentage is noted as "John of Skye" — a Beaton from the Isle of Skye. The Beatons (also Bethunes) were a distinguished medical family in Highland Scotland. Her fate after 1800 is unknown.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
-
-      <p>The Bohuntin place name — appearing in the records of both No. 120 Alexander MacDonald and No. 60 Angus MacDonald — refers to a township in the Lochaber district of Inverness-shire, lying in the shadow of Ben Nevis. This was a region profoundly affected by the Highland Clearances of the late eighteenth and early nineteenth centuries, which drove many families to seek land in Cape Breton, where the Scottish Gaelic community took remarkably deep root.</p>
-    </section>
-
-    <!-- RESEARCH NOTES -->
-    <section class="section" id="notes">
-      <div class="section-eyebrow">Research Notes</div>
-      <h2>Errors, Gaps & <em>Open Questions</em></h2>
-
-      <p>The following issues have been identified in this research and are noted here for transparency and for researchers who may be able to help resolve them.</p>
-
-      <div class="person-pair">
-        <div class="person-card full-width">
-          <h4>Birth location discrepancy — Kitty herself</h4>
-          <div class="note">Some records list Kitty's birth as 1934 in Antigonish. The Ahnentafel report gives ~1932 in Creignish. Given that both her parents were from Creignish Rear, the Creignish birth is considered more likely correct. The Antigonish record may be an error introduced through an Ancestry tree merge.</div>
-        </div>
-        <div class="person-card full-width">
-          <h4>No. 16 — "Inverness County, Isle of Skye"</h4>
-          <div class="note">The birth location for John Gray MacDonald Sr. is recorded as "Inverness County, Isle of Skye, Scotland" — a conflation of two distinct places. Inverness County is in Nova Scotia; Isle of Skye is in Scotland. The intended birthplace is Isle of Skye. This should be corrected in source records.</div>
-        </div>
-        <div class="person-card full-width">
-          <h4>No. 20 & 21 — Angus McDonald and Catherine</h4>
-          <div class="note">These two ancestors appear in the record with names only — no dates, no locations, no sources. They require further research to confirm identity and connection.</div>
-        </div>
-        <div class="person-card full-width">
-          <h4>No. 121 — Morag Sarah McDonald's lifespan</h4>
-          <div class="note">Born 1765, died 1867 in Leitches Creek, Cape Breton — this would make her approximately 102 years old. While extreme longevity is not impossible, this figure should be verified against Nova Scotia vital records or census data.</div>
-        </div>
-        <div class="person-card full-width">
-          <h4>No. 22 — Duncan Cameron, "born in Ireland"</h4>
-          <div class="note">The surrounding family context is overwhelmingly Scottish Highland and Cape Breton. An Irish origin for Duncan Cameron is possible but stands out as unusual. The source for this should be verified — it may be an error.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOURCES -->
-    <section class="section" id="sources">
-      <div class="section-eyebrow">Sources & Further Research</div>
-      <h2>Where to Look</h2>
-
-      <div class="source-item">Nova Scotia Archives — Death Registrations 1864–1877, 1908–1970 &nbsp;·&nbsp; <a href="https://www.novascotiagenealogy.com" target="_blank">novascotiagenealogy.com</a></div>
-      <div class="source-item">Find A Grave — Arthur Francis Smith memorial #254345179 &nbsp;·&nbsp; <a href="https://www.findagrave.com" target="_blank">findagrave.com</a></div>
-      <div class="source-item">NCMPUR — National Centre for Missing Persons and Unidentified Remains &nbsp;·&nbsp; <a href="https://www.rcmp-grc.gc.ca/en/missing-persons" target="_blank">rcmp-grc.gc.ca</a></div>
-      <div class="source-item">Library and Archives Canada — 1931 Census of Canada &nbsp;·&nbsp; <a href="https://www.bac-lac.gc.ca" target="_blank">bac-lac.gc.ca</a></div>
-      <div class="source-item">Geneanet — overlapping Highland Nova Scotia trees &nbsp;·&nbsp; <a href="https://www.geneanet.org" target="_blank">geneanet.org</a></div>
-      <div class="source-item">Bohuntin, Lochaber — historical records, Inverness-shire, Scotland</div>
-      <div class="source-item">Smith Family Tree (Ancestry.com) — GEDCOM export, March 2026 · Internal reference tree for this research</div>
-    </section>
-
-  </main>
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-
-    <div class="sidebar-card">
-      <h3>Catherine "Kitty" MacDonald</h3>
-      <p>
-        <span class="sidebar-label">Born</span>
-        <span class="sidebar-value">abt. 1932, Creignish, Inverness County, Cape Breton Island, Nova Scotia</span>
-      </p>
-      <p>
-        <span class="sidebar-label">Missing since</span>
-        <span class="sidebar-value">April 21, 1964 — Spryfield, Halifax, Nova Scotia</span>
-      </p>
-      <p>
-        <span class="sidebar-label">Father</span>
-        <span class="sidebar-value">John Alex MacDonald (1899–1983)</span>
-      </p>
-      <p>
-        <span class="sidebar-label">Mother</span>
-        <span class="sidebar-value">Mary Jessie MacMaster (1907–2001)</span>
-      </p>
-      <p>
-        <span class="sidebar-label">Married</span>
-        <span class="sidebar-value">Arthur Francis "Frank" Smith (1928–2001), Sambro, Halifax</span>
-      </p>
+    <div class="voice-block">
+      Catherine "Kitty" Jane MacDonald was Cape Breton born, from Creignish, Inverness County, and made her life in Halifax by 1964. On April 21st of that year, it's believed she was walking to a Quonset hut on St. Michael's Ave. in Spryfield, Halifax to play bingo, a walk she made often. She never arrived. The hut is long gone now and Stella Maris Parish stands in its place. Catherine has never been found, and her case remains unsolved.
+      <cite>— Her granddaughters, who are piecing her story together</cite>
     </div>
 
-    <div class="sidebar-card">
-      <h3>Navigate This Tree</h3>
-      <ul class="nav-tree">
-        <li><a href="#kitty"><span class="gen-label">Gen 1</span>Kitty MacDonald</a></li>
-        <li><a href="#generation-2"><span class="gen-label">Gen 2</span>John Alex & Mary Jessie</a></li>
-        <li><a href="#generation-3"><span class="gen-label">Gen 3</span>MacDonald & MacMaster</a></li>
-        <li><a href="#generation-4"><span class="gen-label">Gen 4</span>Great-Grandparents</a></li>
-        <li><a href="#generation-5-7"><span class="gen-label">Gen 5–7</span>Scotland & the Migration</a></li>
-        <li><a href="#notes"><span class="gen-label">Notes</span>Errors & Open Questions</a></li>
-        <li><a href="#sources"><span class="gen-label">Sources</span>Further Research</a></li>
-      </ul>
+    <p>This page was built by Kitty's granddaughters, with contributions from the MacDonald McDonald MacDonnell Ancestor DNA Project of Antigonish, NS Facebook group. We have been piecing her story together from census records, church registers, newspaper clippings, DNA matches, and the memories held in community histories of Creignish.</p>
+
+    <p>If you are interested in reviewing Catherine's full family tree on the Ancestry platform, please feel free to reach out. If you have information relevant to her disappearance, her case remains active.</p>
+
+    <div class="missing-notice">
+      <h3>Active Missing Person Case</h3>
+      <p>Catherine Jane Smith (MacDonald) was last seen on April 21, 1964. She was 29 years old, 5 feet 5 inches tall, approximately 110 pounds, with black hair and green-grey eyes. She was last seen at her home at 19 Layton Road, Spryfield, and was walking to bingo at the old Quonset hut on 14 St. Michaels Street — a 15-minute walk she had made many times. She never arrived.</p>
+      <p>If you have any information, please contact:</p>
+      <p><strong style="color: var(--accent-light);">Halifax Regional Police &nbsp;·&nbsp; 902-490-5333</strong><br>
+      Reference Case #1990-202078<br>
+      <a href="https://www.services.rcmp-grc.gc.ca/missing-disparus/case-dossier.jsf?case=2014004438&id=22&lang=en" target="_blank">RCMP National Missing Persons Registry — Federal Reference 2014004438 ↗</a></p>
+      <div class="ref">Note: One early newspaper clipping recorded her eye colour as brown. Family members confirm her eyes were green-grey. The clipping was published quickly after her disappearance.</div>
     </div>
 
-    <div class="sidebar-card">
-      <h3>Origins at a Glance</h3>
-      <p>
-        <span class="sidebar-label">Nova Scotia roots</span>
-        <span class="sidebar-value">Creignish, Inverness County; Long Point; Brook Village; East Lake Ainslie; Mabou Ridge</span>
-      </p>
-      <p>
-        <span class="sidebar-label">Scottish origins</span>
-        <span class="sidebar-value">Lochaber (Bohuntin), Isle of Skye, Isle of Mull, North Uist, Inverness-shire</span>
-      </p>
-      <p>
-        <span class="sidebar-label">Notable lines</span>
-        <span class="sidebar-value">MacDonald · MacMaster · Cameron · Campbell · MacPherson · McLean · Beaton · Morrison · Falconer</span>
-      </p>
+    <div class="photo-block">
+      <div class="photo-placeholder">
+        <div class="ph-label">Photograph</div>
+        <div class="ph-caption">Catherine "Kitty" Jane MacDonald, Creignish<br><em>Upload: kitty_portrait.jpg</em></div>
+      </div>
+      <p class="photo-caption">Catherine "Kitty" Jane MacDonald — the memorial image created by her family</p>
     </div>
 
-    <div class="sidebar-card">
-      <h3>About This Project</h3>
-      <p style="font-size: 13px; color: var(--ink-light); line-height: 1.7;">This page is a living family history document focused on the lineage of Catherine "Kitty" Jane MacDonald. It is maintained as an open resource for family members and for researchers working on connected lines.</p>
-      <p style="font-size: 13px; color: var(--ink-light); line-height: 1.7; margin-top: 0.6rem;">If you have information, corrections, or photographs to contribute, please reach out.</p>
+    <div class="photo-block">
+      <div class="photo-placeholder">
+        <div class="ph-label">Document</div>
+        <div class="ph-caption">Newspaper clipping — "Police Seeking Missing Woman"<br>Halifax City Police and RCMP, April 1964<br><em>Upload: kitty_clipping.jpg</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KITTY -->
+  <section class="section" id="kitty">
+    <div class="section-eyebrow">Generation 1</div>
+    <h2>Who was <em>Kitty</em>?</h2>
+
+    <p class="dropcap">Catherine Jane MacDonald — known to everyone as Kitty — was born around 1932 in Creignish, Inverness County, on the western shore of Cape Breton Island. She was the daughter of John Alex MacDonald and Mary Jessie MacMaster, both rooted in the Creignish Rear community, a tight-knit enclave of Highland Scots whose families had been in Inverness County for well over a century.</p>
+
+    <p>Kitty grew up in a landscape shaped by Gaelic tradition, the Catholic faith, and the rhythms of rural Cape Breton life — the same hills her great-grandparents had farmed, the same stone church at Stella Maris where her father had been baptised in 1899. By 1949 she was living in Halifax, Nova Scotia. She married Francis Arthur "Frank" Smith on October 14, 1950, at Spryfield, Halifax County — the marriage registered as number 004902 in the Nova Scotia vital statistics records.</p>
+
+    <div class="photo-block">
+      <div class="photo-placeholder">
+        <div class="ph-label">Primary Source</div>
+        <div class="ph-caption">Marriage Certificate — Catherine MacDonald & Francis Arthur Smith<br>14 October 1950, Spryfield, Halifax County. NS Vital Statistics 1950 No. 004902<br><em>Link: archives.novascotia.ca/images/vital-statistics/marriages/1950/1950-04902.jpg</em></div>
+      </div>
     </div>
 
-  </aside>
+    <p>Kitty and Frank had five children. Their eldest, Michael Francis Smith, was born March 17, 1951, and died January 26, 1952, in Cole Harbour — a loss of ten months. Their four surviving children grew up in the Halifax area. Frank Smith died November 25, 2001, and is buried in Sambro.</p>
+
+    <p>Kitty also had a sister, Mary Cecilia MacDonald, who married John "Jack" Anthony Dent on March 12, 1954, at HMCS Stadacona, Halifax. Jack Dent was born May 3, 1933, in Sault Sainte Marie, Ontario, and died November 19, 2008, in Sudbury. Mary Cecilia and Jack lived at 117 Cedar Street, Halifax. Their daughter Linda Dent has been identified as a DNA match to this family line.</p>
+  </section>
+
+  <!-- PARENTS -->
+  <section class="section" id="generation-2">
+    <div class="section-eyebrow">Generation 2 — Parents</div>
+    <h2>John Alex MacDonald <em>&</em> Mary Jessie MacMaster</h2>
+
+    <p>Kitty's parents were both from Creignish Rear, Inverness County, and represent two of the oldest Highland settler families in that corner of Cape Breton. They married on February 13, 1899, at Stella Maris Church, Creignish — the parish church that anchored the community through every generation.</p>
+
+    <div class="photo-block">
+      <div class="photo-placeholder">
+        <div class="ph-label">Primary Source</div>
+        <div class="ph-caption">Marriage Certificate — John MacDonald & Mary MacMaster<br>Stella Maris, Creignish, 1899. NS Vital Statistics No. 68-00711<br><em>Link: archives.novascotia.ca/images/vital-statistics/marriages/68/68-00711.jpg</em></div>
+      </div>
+    </div>
+
+    <div class="person-pair">
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 2 — Father</div>
+        <h4>John Alex MacDonald</h4>
+        <div class="dates">4 Nov 1899 — 1983</div>
+        <div class="place">Creignish Rear, Inverness, Nova Scotia</div>
+        <div class="note">Baptised November 9, 1899, at Stella Maris Church, Creignish. Farmer. Traced through 1911, 1921, and 1931 census records in Creignish Rear — Roman Catholic throughout. FindAGrave memorial #191365813.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 3 — Mother</div>
+        <h4>Mary Jessie MacMaster</h4>
+        <div class="dates">6 Aug 1907 — see note</div>
+        <div class="place">Creignish, Inverness, Nova Scotia</div>
+        <div class="note">Crossed into the US at Calais, Maine, August 17, 1940; arrival record shows Reno, May 25, 1950. Buried in Creignish. FindAGrave memorial #191365807. Death date conflicted — see research notes.</div>
+      </div>
+    </div>
+
+    <div class="conflict-note">
+      <strong>Death date conflict — Mary Jessie MacMaster</strong>
+      Two sources give different dates: FindAGrave records February 1, 1965 in Creignish; a separate Ancestry source records 2001 in Lower Sackville. These need to be resolved against a Nova Scotia death registration. The 1965 date, if correct, means she died very close to the time of Kitty's disappearance in 1964.
+    </div>
+  </section>
+
+  <!-- GRANDPARENTS -->
+  <section class="section" id="generation-3">
+    <div class="section-eyebrow">Generation 3 — Grandparents</div>
+    <h2>The MacDonald <em>&</em> MacMaster Lines</h2>
+
+    <p>All four of Kitty's grandparents were born in Creignish Rear and the surrounding communities of Inverness County. James P. MacDonald and Cecilia McDonald married February 13, 1899, at Stella Maris. Angus B. MacMaster and Catherine Macdonald married June 1, 1884, at St. Andrew's, Judique.</p>
+
+    <div class="person-pair">
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 4 — Paternal Grandfather</div>
+        <h4>James P. MacDonald</h4>
+        <div class="dates">5 Oct 1870 — 26 Dec 1936</div>
+        <div class="place">Inverness, Nova Scotia → Creignish Rear</div>
+        <div class="note">Farmer. Census trail: Margaree 1871, Port Hastings 1891, Creignish Rear 1901–1931. Roman Catholic. The Creignish Rear Families sketch by Anna MacDonald (1950s) notes "John Sandy MacDonald and James P. MacDonald are brothers" — placing this family firmly on the community map.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 5 — Paternal Grandmother</div>
+        <h4>Cecilia McDonald</h4>
+        <div class="dates">27 Sep 1879 — 11 Dec 1945</div>
+        <div class="place">Creignish Rear, Inverness, Nova Scotia</div>
+        <div class="note">Appears as Cecilia, Cecelia, Sicily, Cicily, and Cicely across census and church records — all the same person. A known spelling variation, not separate individuals.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 6 — Maternal Grandfather</div>
+        <h4>Angus B. MacMaster</h4>
+        <div class="dates">15 Nov 1870 — 15 Jul 1953</div>
+        <div class="place">Creignish Rear → Creignish, Inverness</div>
+        <div class="note">Great-grandson of Hugh, son of Red John MacMaster, who settled the Rear of Creignish from Moidart, Scotland, in 1801. His family's stone house still stands above George's Bay.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 7 — Maternal Grandmother</div>
+        <h4>Catherine Macdonald</h4>
+        <div class="dates">22 Mar 1867 — 30 Nov 1951</div>
+        <div class="place">Brook Village → Creignish, Inverness County</div>
+        <div class="note">Also recorded as "Ketty Mc Master" in the 1911 census — an anglicisation of the Gaelic Catrìona. Born in Brook Village, died in Creignish.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GREAT GRANDPARENTS -->
+  <section class="section" id="generation-4">
+    <div class="section-eyebrow">Generation 4 — Great-Grandparents</div>
+    <h2>Deep Roots in <em>Inverness County</em></h2>
+
+    <div class="person-pair">
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 8</div>
+        <h4>John Macdonald</h4>
+        <div class="dates">b. 1806, Inverness, Nova Scotia</div>
+        <div class="note">Joiner, later farmer. Lived in Broad Cove and River Inhabitants. Roman Catholic. His parents were John Gray MacDonald Sr. and Catherine Morrison — both from Scotland.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 9</div>
+        <h4>Mary McDougald</h4>
+        <div class="dates">abt. 1834 — 1891</div>
+        <div class="place">Nova Scotia → Creignish Rear</div>
+        <div class="note">Also recorded as Mary MacDougall and Mary McDonald across census records.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 10</div>
+        <h4>Dougald McDonald</h4>
+        <div class="dates">abt. 1831 — 1872</div>
+        <div class="place">Inverness, Nova Scotia → Antigonish</div>
+        <div class="note">Died in Antigonish — possibly during relocation from Inverness County. A 1894 will for a John McDonald of Wallace Grant, Cumberland County references wife Mary and children Annie and William; possibly a different branch.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 11</div>
+        <h4>Margaret Cameron</h4>
+        <div class="dates">abt. 1844 — 8 May 1922</div>
+        <div class="place">North West Arm, Inverness → Creignish Rear</div>
+        <div class="note">The History of Inverness County notes the Cameron family at Lot 54 in Creignish, ex-soldiers who settled from 1800, intermarried widely with MacMasters and MacDonalds.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 12</div>
+        <h4>John 'Big' MacMaster</h4>
+        <div class="dates">1827 — 19 Jan 1910</div>
+        <div class="place">Long Point, Inverness, Nova Scotia</div>
+        <div class="note">Born and died in Long Point. Son of Hugh MacMaster (son of Red John), who settled Creignish Rear from Moidart in 1801.</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 13</div>
+        <h4>Catherine MacDonald</h4>
+        <div class="dates">1833 — 19 Dec 1907</div>
+        <div class="place">The Ponds, Strait of Canso → Creignish</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 14</div>
+        <h4>Hugh MacDonald</h4>
+        <div class="dates">18 Nov 1832 — 1899</div>
+        <div class="place">Inverness, Cape Breton → East Lake Ainslie</div>
+      </div>
+      <div class="person-card">
+        <div class="ahnentafel-num">No. 15</div>
+        <h4>Annie MacDonald</h4>
+        <div class="dates">31 Jan 1844 — 23 Feb 1932</div>
+        <div class="place">Inverness, Nova Scotia → Brook Village</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREIGNISH THE PLACE -->
+  <section class="section" id="creignish">
+    <div class="section-eyebrow">The Place</div>
+    <h2>Creignish — <em>the community Kitty came from</em></h2>
+
+    <p>The History of Inverness County describes Creignish as "a bold and bleak looking country, reminding one at once of Scott's 'Caledonia, stern and wild'. It is hard, hilly and rocky, but far from being repulsive in its frowning glories. From all its various parts, and especially from the elevated heights behind it, there is a wide view of the sea which, in summer, is satisfying and grand." The strong young men of Creignish, the history records, "went down to the sea in ships" — fishermen who followed the herring schools to Gloucester, Massachusetts and worked the Grand Banks of Newfoundland.</p>
+
+    <p>The community Kitty grew up in was mapped in the 1950s by Anna MacDonald, who drew each home by hand — a remarkable document showing the MacDonalds, MacMasters, MacInnis families, and Camerons living side by side in Creignish Rear, exactly as their great-grandparents had done since 1801.</p>
+
+    <div class="stone-house-block">
+      <div class="stone-house-photos">
+        <div class="photo-placeholder">
+          <div class="ph-label">Photograph — Clara Dennis, 1930s</div>
+          <div class="ph-caption">The MacMaster stone house, Creignish<br><em>Upload: stone_house_exterior.jpg</em></div>
+        </div>
+        <div class="photo-placeholder">
+          <div class="ph-label">Photograph</div>
+          <div class="ph-caption">Two elders and a child outside the stone house<br><em>Upload: stone_house_family.jpg</em></div>
+        </div>
+      </div>
+      <div class="stone-house-text">
+        <strong style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);">The MacMaster Stone House</strong><br><br>
+        For over 200 years the stone house in Creignish has stood high above the shoreline and overlooked George's Bay. Across the bay is a clear view of mainland Nova Scotia; off in the distance lies the eastern coastline of Prince Edward Island. John "Red John" MacMaster built it from local stone hauled by ox-team and dressed by hand, with wide pine boards sawn by hand for the ceiling. "I was born in it," his grandson told Clara Dennis in the 1930s, "and I'm crawlin' up to eighty." The house remains in the MacMaster family to this day.
+        <br><br>
+        <em style="font-size: 13px; color: var(--ink-faint);">Story by Frank MacInnis, descendant of Dan MacMaster and Kate MacDougall of Rhodena · Photograph by Clara Dennis, Nova Scotia Archives · CBC Heritage Award winner, 2015</em>
+      </div>
+    </div>
+
+    <div class="photo-block">
+      <div class="photo-placeholder">
+        <div class="ph-label">Community Document — 1950s</div>
+        <div class="ph-caption">Creignish Rear Families — sketch map by Anna MacDonald<br>Showing location of homes including the MacDonalds and MacMasters<br><em>Upload: creignish_rear_map.jpg</em></div>
+      </div>
+    </div>
+
+    <div class="green-note">
+      <strong>The Creignish Hills — a reel</strong>
+      "The Creignish Hills" is a reel composed while passing through Creignish, Cape Breton, credited to Rev. Hugh A. MacDonald and Cape Breton fiddle legend Ashley MacIsaac. It appears on MacIsaac's 1992 recording and has been added to session tunebooks worldwide. The Beaton Institute at Cape Breton University also holds recordings of "Creignish jigs" composed by fiddler Dan R. MacDonald, recorded in Creignish in the 1970s. The hills above George's Bay that shaped this family's lives have their own musical tradition.
+      <br><br>
+      <a href="https://thesession.org/tunes/15059" target="_blank" style="color: var(--green-border);">Listen and view tune notation at thesession.org ↗</a>
+    </div>
+
+    <div class="green-note">
+      <strong>Beaton Institute — Creignish in the Archive</strong>
+      The Beaton Institute at Cape Breton University holds significant material relating to Creignish and the families of this lineage, including: audio recordings of Gaelic songs with various informants from Creignish (CA BI T-380, 1972); stories and songs by Jessie MacDonald of River Denys and Alex MacEachern of Creignish; and papers of the Cameron family of Creignish including a letter from Duncan Cameron to his brother Angus, 1851, and a document from the Trustees of Low Point Parish to Hugh MacMaster about road construction, 1857 — almost certainly Kitty's great-great-grandfather.
+      <br><br>
+      <a href="https://beatoninstitute.com/creignish" target="_blank" style="color: var(--green-border);">Search Creignish holdings at beatoninstitute.com ↗</a>
+    </div>
+  </section>
+
+  <!-- SCOTLAND -->
+  <section class="section" id="generation-5-7">
+    <div class="section-eyebrow">Generations 5–7 — The Scottish Origins</div>
+    <h2>From the Highlands <em>to Cape Breton</em></h2>
+
+    <div class="scotland-banner">
+      <p>The roots of Kitty's family lie in the Scottish Highlands — in Lochaber, Inverness-shire, the Isle of Skye, the Isle of Mull, and the Western Isles — and in Moidart, where the MacMasters of Creignish came from. They crossed to Cape Breton in the early nineteenth century.</p>
+    </div>
+
+    <p>By the fifth generation we cross the Atlantic. These are the emigrants — men and women who left Scotland during the era of the Highland Clearances, part of a great migration that made Cape Breton Island one of the most Gaelic-speaking regions outside Scotland itself. A 500-acre land grant in 1809 in the name of Angus MacDonald 2nd of Creignish Rear anchors one branch of this family to the land they chose (courtesy of Floyd MacDonald's book <em>My Creignish Hills</em>, pp. 132–143, and the original deed).</p>
+
+    <div class="generation">
+      <div class="gen-header">
+        <div class="gen-number">5</div>
+        <div>
+          <div class="gen-title">The First Nova Scotia Generation</div>
+          <div class="gen-place">Scotland → Nova Scotia, early 1800s</div>
+        </div>
+      </div>
+      <div class="person-pair">
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 16</div>
+          <h4>John Gray MacDonald Sr.</h4>
+          <div class="dates">19 Mar 1791 — bet. 1829–1882</div>
+          <div class="place">Isle of Skye, Scotland → Pictou, Nova Scotia</div>
+          <div class="note">Note: The record lists "Inverness County, Isle of Skye" — a conflation of two distinct places. His birthplace was Isle of Skye, Scotland. This should be corrected in source records.</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 17</div>
+          <h4>Catherine Morrison</h4>
+          <div class="dates">b. 1798, Scotland — bet. 1829–1892</div>
+          <div class="place">Scotland → Pictou, Nova Scotia</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 24</div>
+          <h4>Hugh 'Big' MacMaster</h4>
+          <div class="dates">1795 — abt. 1871</div>
+          <div class="place">Inverness, Scotland → Creignish, Nova Scotia</div>
+          <div class="note">Son of Red John (Iain Ruadh) MacMaster, who came from Moidart, Scotland to Antigonish in 1801 and then to Creignish, where he built the stone house that still stands. Hugh settled the Rear of Creignish, in the locality called Rodena.</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 25</div>
+          <h4>Margaret Graham</h4>
+          <div class="dates">b. 1799</div>
+          <div class="place">Judique, Inverness, Nova Scotia</div>
+        </div>
+      </div>
+
+      <div class="dna-note">
+        <strong>DNA Note — No. 28, James MacDonald</strong>
+        James MacDonald (b. 6 Nov 1798, Cape Breton; d. 2 Jul 1885, Long Point) is recorded in research notes as a 7–17 cM DNA match. This centimorgan range suggests a relationship roughly equivalent to a 3rd cousin or half 2nd cousin once removed. Warrants further confirmation before treating as established.
+      </div>
+    </div>
+
+    <div class="generation">
+      <div class="gen-header">
+        <div class="gen-number">6</div>
+        <div>
+          <div class="gen-title">Lochaber & Inverness-shire</div>
+          <div class="gen-place">Scotland, late 1700s — early Nova Scotia settlers</div>
+        </div>
+      </div>
+      <div class="person-pair">
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 60</div>
+          <h4>Angus "Aonghas Alasdair Ruadh" MacDonald</h4>
+          <div class="dates">abt. 1791 — 15 May 1866</div>
+          <div class="place">Bohuntin, Lochaber, Inverness-shire → Mabou Ridge, Nova Scotia</div>
+          <div class="note">His Gaelic patronymic — Angus, son of red-haired Alexander — tells us his father was the Alexander known as "The Ridge" (No. 120). He emigrated and died at Mabou Ridge.</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 61</div>
+          <h4>Mary MacPherson</h4>
+          <div class="dates">1791 — 1873</div>
+          <div class="place">South West Ridge, Mabou, Nova Scotia</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 62</div>
+          <h4>Angus (Aonghas Mac Dhughail) Campbell</h4>
+          <div class="dates">1788 — bef. 20 Feb 1865</div>
+          <div class="place">Lochaber, Inverness-shire → SW Mabou Ridge, Nova Scotia</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 63</div>
+          <h4>Anne MacDonald</h4>
+          <div class="dates">abt. 1794 — bef. 1890</div>
+          <div class="place">Lochaber, Inverness-shire → Mabou Ridge, Nova Scotia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="generation">
+      <div class="gen-header">
+        <div class="gen-number">7</div>
+        <div>
+          <div class="gen-title">Bohuntin, Lochaber — The Furthest Known Generation</div>
+          <div class="gen-place">Inverness-shire, Scotland · late 1700s</div>
+        </div>
+      </div>
+      <div class="person-pair">
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 120</div>
+          <h4>Alexander "The Ridge" MacDonald</h4>
+          <div class="dates">1769 — 17 Jun 1831</div>
+          <div class="place">Bohuntin, Sliocdh An Taighe, Lochaber → Southwest Mabou, Nova Scotia</div>
+          <div class="note">Known as "The Ridge MacDonald." His Gaelic byname "Alasdair Ruadh" (Red Alexander) lives on in his son Angus's patronymic. He emigrated from Bohuntin — a township in the shadow of Ben Nevis — and died in Cape Breton.</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 121</div>
+          <h4>Morag Sarah McDonald</h4>
+          <div class="dates">1765 — 1867</div>
+          <div class="place">North Uist, Western Isles → Leitches Creek, Cape Breton</div>
+          <div class="note">From North Uist in the Outer Hebrides — distinct from the Lochaber MacDonalds. If her death year of 1867 is correct, she was approximately 102 years old. This warrants verification.</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 124</div>
+          <h4>Dougald "an Taillear" Campbell</h4>
+          <div class="dates">bet. 1744–1750 — abt. 1795</div>
+          <div class="place">Lochaber, Inverness-shire, Scotland</div>
+          <div class="note">"An Taillear" means the Tailor in Scottish Gaelic — a trade byname. Confirmed as an ancestor of this line through DNA evidence.</div>
+        </div>
+        <div class="person-card">
+          <div class="ahnentafel-num">No. 125</div>
+          <h4>Mary (John of Skye) Beaton</h4>
+          <div class="dates">1767 — aft. 1800</div>
+          <div class="place">Moridart, Lochaber, Inverness-shire, Scotland</div>
+          <div class="note">Her parentage noted as "John of Skye" — a Beaton from the Isle of Skye. The Beatons were a distinguished medical family in Highland Scotland. Her fate after 1800 is unknown.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <p>The Bohuntin place name — appearing in the records of both Alexander "The Ridge" MacDonald and his son Angus — refers to a township in the Lochaber district of Inverness-shire, in the shadow of Ben Nevis. This was a region profoundly affected by the Highland Clearances, which drove many families to seek land in Cape Breton, where the Gaelic community took remarkably deep root. The History of Inverness County records that the MacMasters came specifically from Moidart — the same Moidart as the MacEacherns and Camerons who settled alongside them in Creignish.</p>
+  </section>
+
+  <!-- MACMASTER ORIGIN STORY -->
+  <section class="section" id="macmaster-origins">
+    <div class="section-eyebrow">The MacMaster Line</div>
+    <h2>Iain Ruadh — <em>Red John from Moidart</em></h2>
+
+    <p>The MacMasters of Creignish descend from two cousins who arrived together — John McMaster "Iain Ruadh" (Red John) and Donald MacMaster "the Weaver" — both from Moidart, Scotland, who came to Antigonish in 1801. After a brief stop in Antigonish, both crossed to Cape Breton and settled side by side in Creignish.</p>
+
+    <div class="voice-block">
+      "Their first dwellings here were two of the rude, little, log cabins of the period. Eventually, Iain Ruadh built for himself a substantial stone house, which is still doing duty for his grandson Dan MacMaster. If these century old houses of the pioneers could talk in any modern language, what a story would be theirs?"
+      <cite>— History of Inverness County, Nova Scotia, Chapter XL: Creignish</cite>
+    </div>
+
+    <p>John MacMaster married Mary MacIsaac in Antigonish, and their family of twelve — five sons and seven daughters — intermarried with every major family in Creignish: the MacEacherns, MacInnis, MacDonalds, and Camerons. <strong>Hugh, son of Red John</strong>, settled on the Rear of Creignish in a locality called Rodena, and married Maggie MacIsaac of Rear Port Hastings. Hugh's great-grandson was Angus B. MacMaster — Kitty's maternal grandfather.</p>
+
+    <p>Donald MacMaster the Weaver settled next to Red John. He had been married in Moidart to Catherine MacEachern, and their descendants — the MacMasters of Hillsdale — are also part of the wider Creignish community. At the time the History was written, there were five MacMaster families at Creignish, one at Long Point, and one at Sunnyside near Point Tupper — all descendants of Iain Ruadh and Donald the Weaver.</p>
+  </section>
+
+  <!-- LIVING CONNECTIONS -->
+  <section class="section" id="living-connections">
+    <div class="section-eyebrow">Living Connections</div>
+    <h2>DNA Matches & <em>Known Descendants</em></h2>
+    <div class="person-pair">
+      <div class="person-card full-width">
+        <div class="ahnentafel-num">DNA Match — identified April 2026</div>
+        <h4>Linda Dent</h4>
+        <div class="place">Daughter of Mary Cecilia MacDonald (Kitty's sister) and John "Jack" Anthony Dent</div>
+        <div class="note">Identified as an AncestryDNA match to this family line, accessed April 2026. Mary Cecilia MacDonald and Jack Dent married March 12, 1954, at HMCS Stadacona, Halifax. They lived at 117 Cedar Street, Halifax. Jack Dent died November 19, 2008, in Sudbury, Ontario. Linda Dent is Kitty's niece.</div>
+      </div>
+    </div>
+    <p style="font-size: 14px; color: var(--ink-faint); font-style: italic;">Note: Kitty's four surviving children are known to researchers but are not named here out of respect for the privacy of living people. If you are family and wish to connect, please reach out.</p>
+  </section>
+
+  <!-- RESEARCH NOTES -->
+  <section class="section" id="notes">
+    <div class="section-eyebrow">Research Notes</div>
+    <h2>Errors, Gaps & <em>Open Questions</em></h2>
+    <div class="person-pair">
+      <div class="person-card full-width">
+        <h4>Mary Jessie MacMaster — conflicting death dates</h4>
+        <div class="note">FindAGrave records February 1, 1965, in Creignish; Ancestry records 2001 in Lower Sackville. A Nova Scotia death registration would resolve this. The 1965 date, if correct, means she died the year after Kitty disappeared.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>No. 16 — "Inverness County, Isle of Skye"</h4>
+        <div class="note">The birth location for John Gray MacDonald Sr. conflates two distinct places. Inverness County is in Nova Scotia; Isle of Skye is in Scotland. The intended birthplace is Isle of Skye. Needs correction in source records.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>No. 20 & 21 — Angus McDonald and Catherine</h4>
+        <div class="note">These two ancestors appear with names only — no dates, no locations, no sources. Further research needed.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>No. 121 — Morag Sarah McDonald's lifespan</h4>
+        <div class="note">Born 1765, died 1867 — approximately 102 years old. Warrants verification against primary Nova Scotia records.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>Eye colour discrepancy in the 1964 newspaper clipping</h4>
+        <div class="note">The clipping published shortly after Kitty's disappearance records her eye colour as brown. Family members confirm her eyes were green-grey. The clipping appears to have been published quickly and this detail was recorded incorrectly.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>Cecilia McDonald — name spelling variation</h4>
+        <div class="note">Kitty's paternal grandmother appears as Cecilia, Cecelia, Sicily, Cicily, and Cicely across different records. All refer to the same person — a known variation, not a duplicate.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>No. 25 — Margaret Graham, Judique — live research thread</h4>
+        <div class="note">The History of Inverness County, Chapter XI (Judique) records that old John Graham, a veteran of the American Revolution from Inverness-shire, Scotland, took up 500 acres at Grand Judique and had a family of ten children including Ronald, Stephen, David, Alexander, John, Angus, and daughters. Margaret Graham (No. 25, born 1799 in Judique) is almost certainly a granddaughter of this John Graham — most likely through Ronald's branch, whose daughter Flora Graham later married Angus MacMillan. The Catholic Diocese of Antigonish registers for St. Andrew's Judique and the Judique family histories in the MacDougall volume are the recommended next sources to confirm this line.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>Beaton connection — Judique and Lochaber</h4>
+        <div class="note">The Judique chapter records that Angus Beaton and his family emigrated from Lochaber, Scotland to Judique in 1801 — the same year as Red John MacMaster. Crucially, Isabel, daughter of old Angus Beaton, was married to Hugh MacDonald of Rear Creignish — almost certainly a close relative of your line. This corroborates Mary (John of Skye) Beaton (No. 125) already in the tree, and suggests the Beaton and MacDonald families from Lochaber arrived and intermarried in Inverness County as a group.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>No. 9 — Mary McDougald — possible MacDougall's Mountain origin</h4>
+        <div class="note">The Judique chapter records that four McDougall brothers emigrated from Moidart, Scotland in 1816 and settled on MacDougall's Mountain at Rear Long Point, Judique. Mary McDougald (No. 9, Kitty's great-grandmother, born ~1834 in Nova Scotia) very likely descends from this family. Their proximity to the Creignish and MacMaster communities makes intermarriage probable. Worth checking the MacDougall family records at the Beaton Institute.</div>
+      </div>
+      <div class="person-card full-width">
+        <h4>Big Hugh MacMaster of Judique — identified in Chapter XI</h4>
+        <div class="note">The Judique chapter identifies "Big Hugh MacMaster" and lists his children, including Mary MacMaster who married Christopher MacDonnell of Indian Point. This confirms Hugh 'Big' MacMaster (No. 24) as a figure of standing in both Judique and Creignish communities. His daughter Mary's marriage into the prominent MacDonnell family of Indian Point is a useful cousin-line for future DNA correlation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="section" id="sources">
+    <div class="section-eyebrow">Sources & Further Research</div>
+    <h2>Where to Look</h2>
+    <div class="source-item">Nova Scotia Archives — Marriage Registrations 1950 No. 004902 (Kitty & Frank Smith); No. 68-00711 (John MacDonald & Mary MacMaster) &nbsp;·&nbsp; <a href="https://archives.novascotia.ca" target="_blank">archives.novascotia.ca</a></div>
+    <div class="source-item">Nova Scotia Genealogy &nbsp;·&nbsp; <a href="https://www.novascotiagenealogy.com" target="_blank">novascotiagenealogy.com</a></div>
+    <div class="source-item">FindAGrave — John Alex MacDonald #191365813 · Mary Jessie MacDonald #191365807 &nbsp;·&nbsp; <a href="https://www.findagrave.com" target="_blank">findagrave.com</a></div>
+    <div class="source-item">RCMP — National Missing Persons Registry &nbsp;·&nbsp; <a href="https://www.services.rcmp-grc.gc.ca/missing-disparus/case-dossier.jsf?case=2014004438&id=22&lang=en" target="_blank">Federal Reference 2014004438 ↗</a></div>
+    <div class="source-item">Library and Archives Canada — 1911, 1921, 1931 Census; Immigration records &nbsp;·&nbsp; <a href="https://www.bac-lac.gc.ca" target="_blank">bac-lac.gc.ca</a></div>
+    <div class="source-item">Catholic Diocese of Antigonish — baptism and marriage registers, Stella Maris Church Creignish; St. Andrew's Judique &nbsp;·&nbsp; FHL Roll: 004114430</div>
+    <div class="source-item">History of Inverness County, Nova Scotia (J. L. MacDougall, 1922) — Chapter XL: Creignish &nbsp;·&nbsp; <a href="https://www.electriccanadian.com/history/novascotia/inverness/chapter40.htm" target="_blank">electriccanadian.com ↗</a></div>
+    <div class="source-item">History of Inverness County, Nova Scotia — Chapter XI: District of Judique — Graham, MacMaster, Beaton, and McDougall families &nbsp;·&nbsp; <a href="https://www.electriccanadian.com/history/novascotia/inverness/chapter17.htm" target="_blank">electriccanadian.com ↗</a></div>
+    <div class="source-item">History of Inverness County, Nova Scotia — Chapter XXXVIII: The Marshes, West Bay District — Clearances context and Lochaber diaspora &nbsp;·&nbsp; <a href="https://www.electriccanadian.com/history/novascotia/inverness/chapter38.htm" target="_blank">electriccanadian.com ↗</a></div>
+    <div class="source-item">Floyd MacDonald, <em>My Creignish Hills</em> (Antigonish: Gerrigje MacDonald, c. 2005) — pp. 132–143 on the Angus MacDonald 1809 land grant</div>
+    <div class="source-item">Beaton Institute Digital Archives, Cape Breton University — Creignish holdings including CA BI T-380 (Gaelic Songs, Creignish, 1972); Cameron Family papers &nbsp;·&nbsp; <a href="https://beatoninstitute.com/creignish" target="_blank">beatoninstitute.com ↗</a></div>
+    <div class="source-item">Clara Dennis photograph of the MacMaster stone house, 1930s &nbsp;·&nbsp; Nova Scotia Archives</div>
+    <div class="source-item">"The Creignish Hills" — reel composed by Rev. Hugh A. MacDonald and Ashley MacIsaac &nbsp;·&nbsp; <a href="https://thesession.org/tunes/15059" target="_blank">thesession.org ↗</a></div>
+    <div class="source-item">AncestryDNA — Linda Dent match, accessed April 2026</div>
+    <div class="source-item">MacDonald McDonald MacDonnell Ancestor DNA Project of Antigonish, NS — Facebook group</div>
+    <div class="source-item">Smith Family Tree (Ancestry.com) — GEDCOM export, May 2, 2026</div>
+  </section>
+
+</main>
+
+<aside class="sidebar">
+  <div class="sidebar-card">
+    <h3>Catherine "Kitty" MacDonald</h3>
+    <p><span class="sidebar-label">Born</span><span class="sidebar-value">abt. 1932, Creignish, Inverness County, Cape Breton Island</span></p>
+    <p><span class="sidebar-label">Missing since</span><span class="sidebar-value">April 21, 1964, Spryfield, Halifax</span></p>
+    <p><span class="sidebar-label">Age when missing</span><span class="sidebar-value">29 years old</span></p>
+    <p><span class="sidebar-label">Description</span><span class="sidebar-value">5ft 5in, 110 lbs, black hair, green-grey eyes</span></p>
+    <p><span class="sidebar-label">Last seen</span><span class="sidebar-value">19 Layton Road, Spryfield — walking to bingo at 14 St. Michaels Street</span></p>
+    <p><span class="sidebar-label">Father</span><span class="sidebar-value">John Alex MacDonald (1899–1983), Creignish Rear</span></p>
+    <p><span class="sidebar-label">Mother</span><span class="sidebar-value">Mary Jessie MacMaster (1907–?), Creignish</span></p>
+    <p><span class="sidebar-label">Sister</span><span class="sidebar-value">Mary Cecilia MacDonald, m. Jack Dent 1954</span></p>
+    <p><span class="sidebar-label">Married</span><span class="sidebar-value">Francis Arthur "Frank" Smith, 14 Oct 1950, Spryfield</span></p>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>If You Have Information</h3>
+    <p style="font-size: 14px; color: var(--ink); font-weight: 500;">Halifax Regional Police<br>902-490-5333</p>
+    <p>Reference Case #1990-202078<br>Federal Reference: 2014004438</p>
+    <p><a href="https://www.services.rcmp-grc.gc.ca/missing-disparus/case-dossier.jsf?case=2014004438&id=22&lang=en" target="_blank" style="color: var(--accent); font-size: 13px;">RCMP Missing Persons Registry ↗</a></p>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>Navigate This Page</h3>
+    <ul class="nav-tree">
+      <li><a href="#about"><span class="gen-label">About</span>The Project</a></li>
+      <li><a href="#kitty"><span class="gen-label">Gen 1</span>Kitty MacDonald</a></li>
+      <li><a href="#generation-2"><span class="gen-label">Gen 2</span>Parents</a></li>
+      <li><a href="#generation-3"><span class="gen-label">Gen 3</span>Grandparents</a></li>
+      <li><a href="#generation-4"><span class="gen-label">Gen 4</span>Great-Grandparents</a></li>
+      <li><a href="#creignish"><span class="gen-label">Place</span>Creignish</a></li>
+      <li><a href="#generation-5-7"><span class="gen-label">Gen 5–7</span>Scotland & Migration</a></li>
+      <li><a href="#macmaster-origins"><span class="gen-label">Story</span>Iain Ruadh's Line</a></li>
+      <li><a href="#living-connections"><span class="gen-label">DNA</span>Living Connections</a></li>
+      <li><a href="#notes"><span class="gen-label">Notes</span>Open Questions</a></li>
+      <li><a href="#sources"><span class="gen-label">Sources</span>Further Research</a></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>Origins at a Glance</h3>
+    <p><span class="sidebar-label">Nova Scotia communities</span><span class="sidebar-value">Creignish & Creignish Rear · Long Point · Brook Village · East Lake Ainslie · Mabou Ridge · Judique · Broad Cove · River Inhabitants</span></p>
+    <p><span class="sidebar-label">Scottish origins</span><span class="sidebar-value">Moidart · Lochaber (Bohuntin) · Isle of Skye · Isle of Mull · North Uist · Inverness-shire</span></p>
+    <p><span class="sidebar-label">Surnames</span><span class="sidebar-value">MacDonald · MacMaster · Cameron · Campbell · MacPherson · McLean · Beaton · Morrison · Falconer · McDougald · Graham · MacEachern · MacInnis · MacIsaac · MacDonnell · Dent</span></p>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>About This Project</h3>
+    <p style="font-size: 13px; color: var(--ink-light); line-height: 1.7;">Built by Kitty's granddaughters, with contributions from the MacDonald McDonald MacDonnell Ancestor DNA Project of Antigonish, NS. This is a living document — updated as research continues.</p>
+    <p style="font-size: 13px; color: var(--ink-light); line-height: 1.7; margin-top: 0.6rem;">If you are family, a researcher, or have information about Kitty's case, please reach out.</p>
+  </div>
+</aside>
 
 </div>
 
 <footer>
-  <p>Catherine "Kitty" Jane MacDonald &nbsp;·&nbsp; A Family History &nbsp;·&nbsp; Generated May 2026</p>
-  <p style="margin-top: 0.5rem; font-size: 11px;">This is a living document. Information will be updated as research continues.</p>
+  <p>Catherine "Kitty" Jane MacDonald &nbsp;·&nbsp; A Family History &nbsp;·&nbsp; Last updated May 2026</p>
+  <p style="margin-top: 0.5rem; font-size: 11px; letter-spacing: 0.1em;">This is a living document. &nbsp;·&nbsp; <a href="https://github.com/mama-mame/kitty-macdonald">github.com/mama-mame/kitty-macdonald</a></p>
 </footer>
 
 </body>
